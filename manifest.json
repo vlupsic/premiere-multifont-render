@@ -1,0 +1,42 @@
+{
+  "manifestVersion": 6,
+  "id": "com.studio.multifontrender",
+  "name": "Multi-Font Render",
+  "version": "1.0.0",
+  "main": "index.html",
+  "host": [
+    {
+      "app": "premierepro",
+      "minVersion": "25.3.0"
+    }
+  ],
+  "entrypoints": [
+    {
+      "type": "panel",
+      "id": "multifont.panel",
+      "label": {
+        "default": "Multi-Font Render"
+      },
+      "minimumSize": {
+        "width": 320,
+        "height": 400
+      },
+      "maximumSize": {
+        "width": 1400,
+        "height": 2000
+      },
+      "preferredDockedSize": {
+        "width": 380,
+        "height": 640
+      },
+      "preferredFloatingSize": {
+        "width": 460,
+        "height": 720
+      }
+    }
+  ],
+  "requiredPermissions": {
+    "localFileSystem": "fullAccess",
+    "allowCodeGenerationFromStrings": false
+  }
+}

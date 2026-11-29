@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --ink:      #e8e6e1;
+    --ink-dim:  #8f8d88;
+    --rule:     #35342f;
+    --surface:  #232320;
+    --accent:   #c8a24a;
+    --bad:      #d0605a;
+    --ok:       #7aa86f;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 12px;
+    font-family: "Adobe Clean", system-ui, sans-serif;
+    font-size: 12px;
+    color: var(--ink);
+    background: transparent;
+  }
+
+  h2 {
+    margin: 0 0 2px 0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .step { margin-bottom: 18px; }
+
+  .hint {
+    margin: 0 0 8px 0;
+    font-size: 11px;
+    line-height: 1.45;
+    color: var(--ink-dim);
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  .row label { min-width: 60px; color: var(--ink-dim); }
+
+  input[type="text"], select {
+    flex: 1;
+    min-width: 0;
+    padding: 4px 6px;
+    font: inherit;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+  }
+
+  input:focus, select:focus, button:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  button {
+    padding: 5px 10px;
+    font: inherit;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    cursor: pointer;
+  }
+
+  button:hover { border-color: var(--accent); }
+
+  button.primary {
+    width: 100%;
+    padding: 8px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #1a1a17;
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  button:disabled { opacity: 0.45; cursor: default; }
+
+  table { width: 100%; border-collapse: collapse; }
+
+  th {
+    padding: 3px 4px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--ink-dim);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  td {
+    padding: 3px 4px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: middle;
+  }
+
+  td select, td input[type="text"] { width: 100%; }
+  td.tight { width: 22px; }
+
+  #log {
+    height: 130px;
+    padding: 6px;
+    overflow-y: auto;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 10px;
+    line-height: 1.5;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    white-space: pre-wrap;
+  }
+
+  #log .e { color: var(--bad); }
+  #log .s { color: var(--ok); }
+  #log .d { color: var(--ink-dim); }
+
+  .path {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 10px;
+    color: var(--ink-dim);
+    word-break: break-all;
+  }
+</style>
+</head>
+<body>
+
+  <div class="step">
+    <h2>1 &middot; Sequence</h2>
+    <p class="hint">Loads the video tracks of the sequence that is currently open.</p>
+    <div class="row">
+      <button id="btn-scan">Read tracks</button>
+      <span id="seq-name" class="path"></span>
+    </div>
+  </div>
+
+  <div class="step">
+    <h2>2 &middot; Renders</h2>
+    <p class="hint">One row per output file. Each row pairs a footage track with the text track carrying that font. Everything else is hidden while it renders.</p>
+    <table>
+      <thead>
+        <tr>
+          <th class="tight"></th>
+          <th>Footage</th>
+          <th>Text</th>
+          <th>File suffix</th>
+        </tr>
+      </thead>
+      <tbody id="jobs"></tbody>
+    </table>
+    <div class="row" style="margin-top:6px">
+      <button id="btn-add">Add row</button>
+      <button id="btn-auto">Pair automatically</button>
+    </div>
+  </div>
+
+  <div class="step">
+    <h2>3 &middot; Output</h2>
+    <div class="row">
+      <button id="btn-folder">Choose folder</button>
+      <span id="folder-path" class="path">not set</span>
+    </div>
+    <div class="row">
+      <button id="btn-preset">Choose .epr preset</button>
+      <span id="preset-path" class="path">not set</span>
+    </div>
+    <div class="row">
+      <label for="prefix">Prefix</label>
+      <input type="text" id="prefix" placeholder="leave empty to use the sequence name">
+    </div>
+  </div>
+
+  <div class="step">
+    <button id="btn-run" class="primary" disabled>Render all</button>
+  </div>
+
+  <div class="step">
+    <h2>Log</h2>
+    <div id="log"></div>
+  </div>
+
+<script src="main.js"></script>
+</body>
+</html>
